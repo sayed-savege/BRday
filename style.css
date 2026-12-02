@@ -1,0 +1,88 @@
+:root{
+  --night:#2a1a5e;--deep:#1c1040;--paper:#fff3dc;
+  --pink:#ff5fa2;--mint:#3ddbb0;--sun:#ffc93c;--violet:#8f6cff;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Cairo",system-ui,sans-serif;color:var(--paper);
+  background:var(--night);overflow-x:hidden;
+}
+h1,h2,h3,.big-number,.words,.marquee{font-family:"Lalezar","Cairo",sans-serif;font-weight:400}
+
+/* أدوات عامة */
+.progress{position:fixed;top:0;inset-inline:0;height:4px;z-index:50;transform-origin:100% 50%;transform:scaleX(0);
+  background:linear-gradient(90deg,var(--pink),var(--sun),var(--mint))}
+.glow-cursor{position:fixed;top:0;left:0;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,95,162,.28),transparent 65%);pointer-events:none;z-index:1;mix-blend-mode:screen}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+.sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+
+/* 1) الهيرو */
+.hero{position:relative;min-height:100vh;display:grid;place-items:center;text-align:center;overflow:hidden;
+  perspective:900px;
+  background:radial-gradient(circle at 25% 20%,#5a3bb5 0,transparent 45%),var(--night)}
+.hero-title{
+  position:relative;z-index:2;font-size:clamp(3.2rem,15vw,9rem);line-height:1.05;
+  transform-style:preserve-3d;transition:transform .15s ease-out;
+  text-shadow:2px 2px 0 var(--pink),4px 4px 0 var(--pink),6px 6px 0 var(--violet),8px 8px 0 var(--violet),10px 10px 24px rgba(0,0,0,.5);
+}
+.hint{position:absolute;bottom:2rem;z-index:2;opacity:.8;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+.shape{position:absolute;border-radius:50%;transition:transform .2s ease-out;will-change:transform}
+.s1{width:180px;height:180px;background:var(--pink);top:10%;right:12%;opacity:.9}
+.s2{width:110px;height:110px;background:var(--mint);bottom:18%;right:22%}
+.s3{width:70px;height:70px;background:var(--sun);top:22%;left:18%}
+.s4{width:230px;height:230px;border:14px solid var(--violet);bottom:8%;left:8%;opacity:.7}
+.s5{width:46px;height:46px;background:var(--paper);top:60%;left:42%}
+
+/* 2) الرقم الضخم */
+.pin{height:320vh}
+.pin .sticky{align-items:center;background:var(--deep)}
+.big-number{font-size:clamp(14rem,70vw,34rem);line-height:.9;color:transparent;-webkit-text-stroke:3px var(--sun);
+  transform:scale(.5);will-change:transform;position:absolute}
+.words{position:relative;z-index:2;display:grid;place-items:center;font-size:clamp(2.6rem,11vw,7rem);text-align:center}
+.words span{grid-area:1/1;opacity:0;transform:translateY(60px) scale(.9);transition:opacity .5s,transform .5s;
+  color:var(--paper);text-shadow:0 6px 30px rgba(0,0,0,.6)}
+.words span.on{opacity:1;transform:none}
+.words span.past{opacity:0;transform:translateY(-60px) scale(1.1)}
+
+/* 3) السكرول الأفقي */
+.hscroll{height:420vh}
+.hscroll .sticky{background:linear-gradient(160deg,var(--night),var(--deep))}
+.h-title{font-size:clamp(2.2rem,8vw,4.5rem);padding:0 1.5rem 1.5rem}
+.track{display:flex;gap:1.25rem;width:max-content;padding-inline:1.5rem;will-change:transform}
+.card{width:min(78vw,420px);height:min(52vh,380px);border-radius:28px;padding:1.6rem;display:flex;flex-direction:column;justify-content:flex-end;
+  color:var(--deep);transform-origin:50% 100%;transition:transform .3s}
+.card h3{font-size:2.2rem}
+.card p{font-weight:700;opacity:.8}
+.c1{background:var(--pink)}.c2{background:var(--mint)}.c3{background:var(--sun)}.c4{background:var(--violet);color:var(--paper)}
+
+/* 4) الشريط المتحرك */
+.marquee{overflow:hidden;padding:4rem 0;background:var(--pink);color:var(--deep);transform:rotate(-3deg);margin:3rem -2rem}
+.row{display:flex;width:max-content;font-size:clamp(3rem,12vw,7rem);white-space:nowrap;animation:slide 18s linear infinite}
+.row.rev{animation-direction:reverse}
+.row.outline{color:transparent;-webkit-text-stroke:2px var(--deep)}
+@keyframes slide{to{transform:translateX(50%)}}
+
+/* 5) الختام */
+.finale{min-height:100vh;display:grid;place-content:center;gap:2rem;text-align:center;padding:2rem}
+.mask{font-size:clamp(3.5rem,16vw,10rem);overflow:hidden;line-height:1.2}
+.mask span{display:inline-block;transform:translateY(110%);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.mask.in span{transform:none}
+.party{font:inherit;font-weight:700;font-size:1.3rem;cursor:pointer;border:0;border-radius:99px;
+  padding:1rem 2.4rem;background:var(--sun);color:var(--deep);justify-self:center;transition:transform .15s}
+.party:active{transform:scale(.92)}
+.party:focus-visible{outline:3px solid var(--paper);outline-offset:4px}
+
+/* ظهور العناصر */
+.reveal:not(.mask){opacity:0;transform:translateY(40px);transition:opacity .7s,transform .7s}
+.reveal.in:not(.mask){opacity:1;transform:none}
+
+@media (hover:none){.glow-cursor{display:none}}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .words span{opacity:1;transform:none;position:static}
+  .words{display:flex;flex-direction:column}
+  .big-number{transform:none}
+}
